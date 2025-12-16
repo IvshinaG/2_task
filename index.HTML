@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Адаптивный Дашборд</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<h1>Адаптивный Дашборд с Виджетами</h1>
+
+<section class="available-widgets">
+  <h2>Доступные виджеты</h2>
+  <div id="availableWidgets"></div>
+</section>
+
+<section class="dashboard">
+  <h2>Дашборд</h2>
+  <div id="dashboardGrid" class="grid" aria-label="Дашборд с виджетами"></div>
+</section>
+
+<section class="backup-section">
+  <button id="exportBtn">Экспортировать конфигурацию</button>
+  <input type="file" id="importInput" style="display:none" accept="application/json" />
+  <button id="importBtn">Импортировать конфигурацию</button>
+</section>
+
+<!-- Модальное окно настроек 
+<div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+  <div class="modal-content">
+    <button id="closeSettingsModalBtn" aria-label="Закрыть настройки" class="modal-close-button">&times;</button>
+    <h2 id="settingsTitle">Настройки виджета</h2>
+    <form id="settingsForm">
+      <div id="settingsFields"></div>
+      <div class="modal-buttons">
+        <button type="submit">Сохранить</button>
+        <button type="button" id="cancelSettingsBtn">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+-->
+    <form id="settingsForm">
+      <div id="settingsFields"></div>
+      <div class="modal-buttons">
+        <button type="submit">Сохранить</button>
+        <button type="button" id="cancelSettingsBtn">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

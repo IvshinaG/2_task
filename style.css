@@ -1,0 +1,267 @@
+/* Сброс и базовые стили */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f8fa;
+  color: #1c1e21;
+  margin: 0;
+  padding: 20px 15px;
+}
+
+h1, h2 {
+  text-align: center;
+  font-weight: 600;
+  color: #2f3640;
+}
+
+.available-widgets, .dashboard {
+  margin: 20px auto;
+  max-width: 980px;
+}
+
+/* Кнопки доступных виджетов */
+#availableWidgets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.available-widget-button {
+  background-color: #4680c2;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.available-widget-button:hover {
+  background-color: #375a9c;
+}
+
+/* Основная сетка */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* Виджет */
+.widget {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  transition: box-shadow 0.3s ease;
+}
+
+.widget:hover {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d1d8e0;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.widget-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #2f3640;
+}
+
+.widget-buttons button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 16px;
+  color: #4680c2;
+  padding: 4px;
+}
+
+.widget-buttons button:hover {
+  color: #375a9c;
+}
+
+/* Контент виджета */
+.widget-content {
+  flex-grow: 1;
+  font-size: 14px;
+  color: #3b3b3b;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    padding: 0 10px;
+  }
+  body {
+    padding: 10px 5px;
+  }
+  h1, h2 {
+    font-size: 22px;
+  }
+}
+
+/* Индикатор загрузки */
+.loading-indicator {
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  border: 3px solid #f0f0f0;
+  border-top: 3px solid #4680c2;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+/* Ошибка */
+.widget-error {
+  color: #d32f2f;
+  font-size: 13px;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.widget-error button {
+  margin-top: 6px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.widget-error button:hover {
+  background: #a12828;
+}
+
+/* Перетаскивание */
+.widget.dragging {
+  opacity: 0.5;
+  border: 2px dashed #4680c2;
+}
+
+/* Модальное окно настроек */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 24px 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  font-size: 14px;
+  color: #2f3640;
+  font-weight: 600;
+}
+
+.modal-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.modal-content label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+  color: #404859;
+}
+
+.modal-content input[type="text"], 
+.modal-content input[type="number"], 
+.modal-content select {
+  width: 100%;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid #d1d8e0;
+  border-radius: 6px;
+  background-color: #f7f8fa;
+  color: #2f3640;
+  font-weight: 600;
+}
+
+.modal-content input[type="text"]:focus, 
+.modal-content input[type="number"]:focus, 
+.modal-content select:focus {
+  border-color: #4680c2;
+  outline: none;
+}
+
+/* Таймер */
+.timer-controls button {
+  margin-right: 10px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4680c2;
+  background-color: #f7f8fa;
+  border: 1px solid #d1d8e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.timer-controls button:hover {
+  background-color: #e1e6f0;
+}
+.modal-close-button {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #888;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.modal-close-button:hover {
+  color: #4680c2;
+}
+.modal-content {
+  position: relative; /* чтобы кнопка позиционировалась относительно модального окна */
+}
